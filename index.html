@@ -1,0 +1,151 @@
+<!--
+Realizado por: A.Barnes
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pokémon Arena - 2 Jugadores</title>
+  <link rel="stylesheet" href="./estilos/styles.css">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="conexion.js" defer></script>
+  <script src="usuarios.js" defer></script>
+  <script src="seleccion.js" defer></script>
+  <script src="combate.js" defer></script>
+</head>
+<body>
+
+  <div id="pantalla-login">
+    <h1>POKÉMON ARENA</h1>
+    <p class="subtitulo-login">Inicia sesión para desbloquear Pokémon</p>
+
+    <div class="campo-login">
+      <label for="input-usuario">Usuario:</label>
+      <input type="text" id="input-usuario" placeholder="Tu nombre de entrenador">
+    </div>
+
+    <div class="campo-login">
+      <label for="input-contrasena">Contraseña:</label>
+      <input type="password" id="input-contrasena" placeholder="Tu contraseña">
+    </div>
+
+    <div class="botones-login">
+      <button id="btn-entrar">ENTRAR</button>
+      <button id="btn-registrar">REGISTRARSE</button>
+    </div>
+  </div>
+
+  <div id="contenedor" style="display: none;">
+
+    <div id="barra-usuario">
+      <span id="info-usuario">Entrenador: --- | Partidas: 0</span>
+    </div>
+
+    <h1>SELECCIÓN DE POKÉMON</h1>
+
+    <div id="paneles-jugadores">
+
+      <div class="panel-jugador" id="panel-j1">
+        <h2>JUGADOR 1</h2>
+        <div class="campo-nombre">
+          <label for="nombreJ1">Nombre:</label>
+          <input type="text" id="nombreJ1" placeholder="Nombre Jugador 1" value="Jugador 1">
+        </div>
+        <p class="subtitulo">Equipo (máx 3):</p>
+        <div class="slots-equipo" id="slots-j1">
+          <div class="slot" id="slot-j1-1"><span class="vacio">Vacío</span></div>
+          <div class="slot" id="slot-j1-2"><span class="vacio">Vacío</span></div>
+          <div class="slot" id="slot-j1-3"><span class="vacio">Vacío</span></div>
+        </div>
+      </div>
+
+      <div class="panel-jugador" id="panel-j2">
+        <h2>JUGADOR 2</h2>
+        <div class="campo-nombre">
+          <label for="nombreJ2">Nombre:</label>
+          <input type="text" id="nombreJ2" placeholder="Nombre Jugador 2" value="Jugador 2">
+        </div>
+        <p class="subtitulo">Equipo (máx 3):</p>
+        <div class="slots-equipo" id="slots-j2">
+          <div class="slot" id="slot-j2-1"><span class="vacio">Vacío</span></div>
+          <div class="slot" id="slot-j2-2"><span class="vacio">Vacío</span></div>
+          <div class="slot" id="slot-j2-3"><span class="vacio">Vacío</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div id="seccion-catalogo">
+      <p class="titulo-catalogo">Haz clic en un Pokémon para elegirlo:</p>
+      <div id="lista-pokemons"></div>
+    </div>
+
+    <div id="seccion-boton">
+      <button id="boton-luchar">¡A LUCHAR!</button>
+    </div>
+
+  </div>
+
+  <div id="pantalla-combate" style="display: none;">
+
+    <div id="panel-ataques" class="panel-lateral">
+      <button id="btn-ataque-normal" class="btn-redondo">Ataque Normal</button>
+      <button id="btn-ataque-fuerte" class="btn-redondo">Ataque Fuerte</button>
+      <button id="btn-escudo" class="btn-redondo">Escudo</button>
+    </div>
+
+    <div id="escenario-combate">
+
+      <div id="indicador-turno">Turno de Jugador 1</div>
+
+      <div id="hud-j1" class="hud-caja">
+        <div class="hud-info">
+          <span id="combate-nombre-j1">Pkmn J1</span>
+          <div id="bolas-j1" class="bolas-equipo">
+            <span class="bola"></span><span class="bola"></span><span class="bola"></span>
+          </div>
+        </div>
+        <div class="barra-vida-fondo">
+          <div id="barra-vida-j1" class="barra-vida-verde"></div>
+        </div>
+        <p id="vida-texto-j1" class="vida-texto">100 / 100 HP</p>
+      </div>
+
+      <div id="hud-j2" class="hud-caja">
+        <div class="hud-info">
+          <div id="bolas-j2" class="bolas-equipo">
+            <span class="bola"></span><span class="bola"></span><span class="bola"></span>
+          </div>
+          <span id="combate-nombre-j2">Pkmn J2</span>
+        </div>
+        <div class="barra-vida-fondo">
+          <div id="barra-vida-j2" class="barra-vida-verde"></div>
+        </div>
+        <p id="vida-texto-j2" class="vida-texto">100 / 100 HP</p>
+      </div>
+
+      <img id="combate-sprite-j1" src="" alt="Pkmn J1" class="sprite-j1">
+      <img id="combate-sprite-j2" src="" alt="Pkmn J2" class="sprite-j2">
+
+      <div id="mensaje-combate">¡Empieza el combate!</div>
+
+    </div>
+
+    <div id="panel-cambios" class="panel-lateral">
+      <button id="btn-cambio-1" class="btn-redondo">Cambiar 1</button>
+      <button id="btn-cambio-2" class="btn-redondo">Cambiar 2</button>
+    </div>
+
+  </div>
+
+  <div id="caja-alerta">
+    <div class="contenido-alerta">
+      <p id="texto-alerta">Mensaje de prueba</p>
+      <button id="btn-cerrar-alerta">ENTENDIDO</button>
+    </div>
+  </div>
+
+</body>
+</html>

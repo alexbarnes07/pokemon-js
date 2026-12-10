@@ -1,0 +1,547 @@
+/*
+Realizado por: A.Barnes
+09/11/2026 // 11:15
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Press Start 2P', monospace;
+  background-image: url('../img/escenarios/fondo.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: #1e293b;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+}
+
+/* Contenedor principal */
+#contenedor {
+  width: 100%;
+  max-width: 960px;
+  background-color: rgba(248, 250, 252, 0.96);
+  border: 4px solid #000;
+  border-radius: 8px;
+  padding: 18px;
+  box-shadow: 6px 6px 0 #000;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+h1 {
+  font-size: 13px;
+  text-align: center;
+  color: #dc2626;
+  text-shadow: 2px 2px 0 #000;
+}
+
+/* Paneles de Jugador 1 y Jugador 2 */
+#paneles-jugadores {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.panel-jugador {
+  background: #ffffff;
+  border: 3px solid #000;
+  border-radius: 6px;
+  padding: 12px;
+  box-shadow: 3px 3px 0 #000;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#panel-j1 h2 {
+  font-size: 10px;
+  color: #2563eb;
+  border-bottom: 2px solid #bfdbfe;
+  padding-bottom: 4px;
+}
+
+#panel-j2 h2 {
+  font-size: 10px;
+  color: #dc2626;
+  border-bottom: 2px solid #fecaca;
+  padding-bottom: 4px;
+}
+
+.campo-nombre {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 8px;
+}
+
+.campo-nombre input {
+  font-family: inherit;
+  font-size: 8px;
+  padding: 7px 8px;
+  border: 2px solid #000;
+  border-radius: 4px;
+  background: #f8fafc;
+  width: 100%;
+}
+
+.subtitulo {
+  font-size: 7.5px;
+  font-weight: bold;
+  color: #475569;
+}
+
+/* Slots de selección de cada jugador */
+.slots-equipo {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.slot {
+  height: 70px;
+  background: #f8fafc;
+  border: 2px dashed #94a3b8;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 4px;
+  text-align: center;
+}
+
+.slot.lleno {
+  background: #ecfdf5;
+  border: 2px solid #16a34a;
+}
+
+.slot img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.slot p {
+  font-size: 6.5px;
+  color: #000;
+}
+
+.vacio {
+  font-size: 7px;
+  color: #94a3b8;
+}
+
+/* Catálogo de Pokémon */
+#seccion-catalogo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.titulo-catalogo {
+  font-size: 8.5px;
+  font-weight: bold;
+}
+
+#lista-pokemons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 8px;
+  max-height: 250px;
+  overflow-y: auto;
+  background: #e2e8f0;
+  border: 2px solid #000;
+  border-radius: 6px;
+  padding: 8px;
+}
+
+.pokemon {
+  background: #ffffff;
+  border: 2px solid #000;
+  border-radius: 4px;
+  padding: 6px 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 #000;
+  transition: transform 0.1s;
+}
+
+.pokemon:hover {
+  background: #fef08a;
+  transform: translateY(-2px);
+}
+
+.pokemon.elegido-j1 {
+  background: #dbeafe;
+  border-color: #2563eb;
+}
+
+.pokemon.elegido-j2 {
+  background: #fee2e2;
+  border-color: #dc2626;
+}
+
+.pokemon img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.pokemon p {
+  font-size: 9px;
+  text-align: center;
+  color: #000;
+}
+
+/* Botón Luchar */
+#seccion-boton {
+  text-align: center;
+}
+
+#boton-luchar {
+  font-family: inherit;
+  font-size: 11px;
+  padding: 12px 28px;
+  background: #22c55e;
+  color: #fff;
+  border: 3px solid #000;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 #000;
+  text-shadow: 1px 1px 0 #000;
+}
+
+#boton-luchar:hover {
+  background: #16a34a;
+}
+
+#boton-luchar:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #000;
+}
+
+/* Adaptación responsive */
+@media (max-width: 768px) {
+  #paneles-jugadores {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* --- ALERTA PERSONALIZADA --- */
+#caja-alerta {
+  display: none; /* Muy importante: empieza oculta */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7); /* Fondo oscuro semitransparente */
+  z-index: 1000; /* Asegura que salga por encima de todo */
+  justify-content: center;
+  align-items: center;
+}
+
+.contenido-alerta {
+  background: #ffffff;
+  border: 4px solid #000;
+  border-radius: 8px;
+  padding: 24px;
+  text-align: center;
+  box-shadow: 6px 6px 0 #000;
+  max-width: 400px;
+}
+
+#texto-alerta {
+  font-size: 9px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  color: #000;
+}
+
+#btn-cerrar-alerta {
+  font-family: inherit;
+  font-size: 10px;
+  padding: 10px 20px;
+  background: #3b82f6;
+  color: #fff;
+  border: 3px solid #000;
+  border-radius: 4px;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 #000;
+}
+
+#btn-cerrar-alerta:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #000;
+}
+
+/* ================= PANTALLA DE COMBATE ================= */
+#pantalla-combate {
+  /* Usaremos flex para poner los paneles a los lados y el escenario en el centro */
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Paneles laterales para los botones */
+.panel-lateral {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  width: 120px;
+}
+
+/* Estilo para los botones circulares rojos */
+.btn-redondo {
+  background-color: #ff0000;
+  color: white;
+  border: 4px solid #000;
+  border-radius: 50%; /* Los hace circulares/ovalados */
+  height: 90px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 #000;
+  transition: transform 0.1s;
+}
+
+.btn-redondo:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #000;
+}
+
+/* Escenario Central */
+#escenario-combate {
+  flex-grow: 1; /* Ocupa todo el espacio sobrante en el centro */
+  height: 500px;
+  background-image: url('../img/escenarios/islandia.jpg'); /* Pon tu ruta por defecto */
+  background-size: cover;
+  background-position: center;
+  border: 6px solid #000;
+  border-radius: 12px;
+  box-shadow: 8px 8px 0 #000;
+  position: relative; /* Muy importante para mover cosas dentro libremente */
+  overflow: hidden;
+}
+
+/* Cajas de Vida y Nombres (HUD) */
+.hud-caja {
+  position: absolute; /* Para fijarlos en las esquinas */
+  background: rgba(255, 255, 255, 0.9);
+  border: 3px solid #000;
+  border-radius: 8px;
+  padding: 10px;
+  width: 250px;
+  box-shadow: 4px 4px 0 #000;
+}
+
+#hud-j1 {
+  top: 20px;
+  left: 20px;
+}
+
+#hud-j2 {
+  bottom: 20px;
+  right: 20px;
+}
+
+.hud-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+/* Bolitas que indican cuántos Pokémon vivos quedan */
+.bolas-equipo {
+  display: flex;
+  gap: 4px;
+}
+
+.bola {
+  width: 10px;
+  height: 10px;
+  background-color: #ef4444; /* Rojo (vivo) */
+  border: 2px solid #000;
+  border-radius: 50%;
+}
+
+/* Barras de vida */
+.barra-vida-fondo {
+  width: 100%;
+  height: 12px;
+  background-color: #475569; /* Gris oscuro */
+  border: 2px solid #000;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.barra-vida-verde {
+  width: 100%; /* Empezará al 100% */
+  height: 100%;
+  background-color: #22c55e; /* Verde vida */
+  transition: width 0.3s; /* Animación al perder vida */
+}
+
+/* Posiciones de los Pokémon en las plataformas */
+.sprite-j1, .sprite-j2 {
+  position: absolute;
+  width: 130px; /* Tamaño del Pokémon */
+  image-rendering: pixelated;
+}
+
+/* Jugador 1 (Plataforma inferior izquierda) */
+.sprite-j1 {
+  bottom: 15%; 
+  left: 15%;
+  /* Como es su espalda, puedes poner una imagen de espalda en JS luego */
+}
+
+/* Jugador 2 (Plataforma superior derecha) */
+.sprite-j2 {
+  top: 30%; 
+  right: 15%;
+}
+
+/* ================= LOGIN Y EXTRAS ================= */
+#pantalla-login {
+  width: 100%;
+  max-width: 420px;
+  background-color: rgba(248, 250, 252, 0.96);
+  border: 4px solid #000;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 6px 6px 0 #000;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: center;
+}
+
+.subtitulo-login {
+  font-size: 8px;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.campo-login {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  gap: 6px;
+  font-size: 8px;
+}
+
+.campo-login input {
+  font-family: inherit;
+  font-size: 9px;
+  padding: 10px;
+  border: 2px solid #000;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.botones-login {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.botones-login button {
+  flex: 1;
+  font-family: inherit;
+  font-size: 8.5px;
+  padding: 12px 8px;
+  border: 3px solid #000;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #fff;
+  box-shadow: 3px 3px 0 #000;
+}
+
+#btn-entrar {
+  background: #22c55e;
+}
+
+#btn-registrar {
+  background: #3b82f6;
+}
+
+#barra-usuario {
+  text-align: right;
+  font-size: 8px;
+  color: #1e293b;
+  background: #e2e8f0;
+  border: 2px solid #000;
+  border-radius: 4px;
+  padding: 6px 10px;
+}
+
+.pokemon.bloqueado {
+  filter: grayscale(100%);
+  opacity: 0.6;
+  background: #cbd5e1;
+}
+
+#indicador-turno {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  background: #facc15;
+  color: #000;
+  border: 3px solid #000;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 9px;
+  box-shadow: 3px 3px 0 #000;
+}
+
+#mensaje-combate {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #000;
+  border: 3px solid #000;
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 8.5px;
+  max-width: 340px;
+  line-height: 1.5;
+  box-shadow: 4px 4px 0 #000;
+}
+
+.vida-texto {
+  font-size: 7.5px;
+  margin-top: 6px;
+  text-align: right;
+  color: #1e293b;
+}
+
+.bola.muerta {
+  background-color: #94a3b8;
+}
